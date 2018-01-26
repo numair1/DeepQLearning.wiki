@@ -17,5 +17,21 @@ This code contains all the files used to train an agent in the simulation define
     * def get_c_t(self,prev_A1c,prev_NAT): Returns 1 or 0 for the death indicator at time t.
     * def get_d_t(self,action,prev_NAT): Returns 1 or 0 indicating discontinuation of treatment at time t.
     * def get_A1c(self,prev_state,action,d_t,eps): Returns A1c level at time t.
+    * get_reward(self,new_state,C_t,action): Returns reward. Can be modified to work with custom rewards. 
+* Qnetwork.py - Defines the Qnetwork along with the loss and the type of optimizer to use along with the its hyper parameters.
+    * Network - Choice of two or three layer neural net typically going with first layer of size (5,4) and second layer of size (4,2). Choice of rectified linear activation unit.
+    * Loss - Initially simple least squares minimization error was utilized. However, based on implementations, the following loss formulation was utilized.
+
+     `self.y=tf.placeholder(shape=[None],dtype=tf.float32)
+      self.online_q_values=self.Qout3
+      self.actions_array=tf.placeholder(shape=[None],dtype=tf.int32)
+      q_value=tf.reduce_sum(self.online_q_values*tf.one_hot(self.actions_array,2),axis=1,keep_dims=True)
+      error=tf.abs(self.y-q_value)
+      clipped_error = tf.clip_by_value(error, 0.0, 1.0)
+      linear_error = 2 * (error - clipped_error)
+      self.loss = tf.reduce_mean(tf.square(clipped_error) + linear_error)`
   	
+
+    * Optimizer - Momentum optimizer with learning rate 0.001 and momentum 0.95 used. 
+
 	
