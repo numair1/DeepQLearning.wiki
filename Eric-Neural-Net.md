@@ -8,4 +8,8 @@
         * sample(self,size) - Samples a specified size of buffer memories.
         * size() - Returns the current size of the buffer.
     * class Qnetwork - Defines the actual Network utilized to train the agent.
-        *   
+        * Network Structure - Two layer neural net. First layer is of shape (64,16) coming from a random uniform initialization and rectified linear activation function. The second layer is of shape (16,2). The network is trained using Gradient Descent with a learning rate of 0.1 and the rest of the default options. The loss is calculated as the mean squared error between the Bellman update equation and the output provided by the network for the specified action. 
+    * Rest of the code - Initializes the network, buffer etc and fills the experience buffer and samples memories to train the network. Saves the models in the ./models directory.
+* evaluate_DQN.py - Loads the model and evaluates the trained network on the simulation in the same manner specified by the paper. Outputs the discounted reward and the percentage of correct actions. The network learns to make the optimal decision 100% of the time. Based on the input from the author of the paper that the oracle strategy is to choose greedily at every stage.
+
+* The last file is an IPython implementation of the above code.     
