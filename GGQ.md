@@ -40,6 +40,5 @@ This code contains all the files used to train an agent in the simulation define
 
 * evaluate_net.py & evaluate_trajectory.py - Both built to evaluate the trained model. Evaluate net evaluates each state for 500 iterations and takes the mean. Whereas evaluate_trajectory is meant to visualize one trajectory at a time and examine the decisions made by the network.
 
-* Performance - This network fails to perform effectively. The loss and the rewards from each state over time can be visualized below.
-
-![Reward From 0,0,2](https://github.com/numair1/DeepQLearning/blob/master/GGQ/graphs/0%2C0%2C2.png)
+* Performance - This network fails to perform effectively. The loss over time can be visualized below.
+![Loss](https://github.com/numair1/DeepQLearning/blob/master/GGQ/graphs/loss.png)
