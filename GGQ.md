@@ -39,3 +39,7 @@ This code contains all the files used to train an agent in the simulation define
 * Experience_Replay_QNet.py - Implements the DQN training procedure. Evaluates ever 50 steps. The epoch that earns maximum reward summed over all the evaluation states is preserved and saved as the best model. Implements the same algorithm specified in the Atari DQN paper. To train the network run the script and it will automatically save all the relevant models. The hyper parameters can be changed by changing the relevant variables in the code.
 
 * evaluate_net.py & evaluate_trajectory.py - Both built to evaluate the trained model. Evaluate net evaluates each state for 500 iterations and takes the mean. Whereas evaluate_trajectory is meant to visualize one trajectory at a time and examine the decisions made by the network.
+
+* Performance - This network fails to perform effectively. The loss and the rewards from each state over time can be visualized below.
+
+![Reward From 0,0,2](https://github.com/numair1/DeepQLearning/blob/master/GGQ/graphs/0%2C0%2C2.png)
