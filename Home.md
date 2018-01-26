@@ -4,4 +4,11 @@ This github can be split into three broad sections, each containing different pa
 
 2. [GGQ](GGQ) - Contains the simulation defined in the paper "Constructing Dynamic Treatment Regimes in Infinite-Horizon Settings" -Ashkan Ertefaie. Additionally contains an implementation of a DQN that attempts to earn better payoffs than achieved in the above paper. Tensorflow implementation of DQN written by me.
   
-3. [Tiny DQN](Tiny-DQN)
+3. [Tiny DQN](Tiny-DQN) - Adapting the network found at https://github.com/ageron/tiny-dqn for the sake of the simulation. Seem to be running into similar spikes in loss as before, but working on the putting up the charts.
+
+4. Conclusions & Related Work - I couldn't get a DQN to perform better than Prof. Ashkan's version. There is very little work done on applying Deep Learning to Dynamic Treatment Regimens that makes this task harder. Additionally, I faced the following challenges and this is how I addressed them.
+    * Presence of deterministic actions and not all actions always available from each state: In the video game setting where all controller moves are possible from each state, this is different as there exist deterministic augment or not augment based on the A1c level. Additionally, once NAT==4, the augment option becomes unavailable. This is problematic since the states for which NAT==4 is where a lot of the deaths happen and the greatest negative reward is seen, so it is not a simple matter of ending the trajectory when NAT==4. 
+        * My utilized solution - When a state's next action is deterministic, don't use the network's prediction. Instead make the deterministic move and add it to the replay memory and back-propogate on that.
+    * Probabilistic Death States - The terminality of a state isn't determined deterministically, eg. character is out of lives after being struck by object. Instead the terminality of a state comes from a probability distribution, making a wide variety of states terminal states without deterministic rules to their terminally.
+        * My solution - If a patient dies, then that state is considered terminal and carry out the algorithm.
+    * A1c_0 initialization: The A1c_0 is chosen from a normal distribution of mean 9.0 and standard deviation 1. This means 
