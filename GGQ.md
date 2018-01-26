@@ -9,6 +9,13 @@ This code contains all the files used to train an agent in the simulation define
         * get_A1c
 
         **Important:** Since when NAT is 4, augment is not an option, this method produced the exact same output for action 1 or 0 when NAT==4.
-    * def get_custom_first_state(self,starting_NAT, starting_D,starting_A1c_cat): Return tuple based on custom soecifications of NAT,D,cat.A1c
+    * def get_custom_first_state(self,starting_NAT, starting_D,starting_A1c_cat): Return tuple based on custom specifications of NAT,D,cat.A1c. Used for the purpose of evaluating the DQN. 
+    * def is_next_action_deterministic(self,state): Returns a boolean value specifying if the next action is a deterministic action or needs to be decided by the network. Based on simulation model defined in paper.
+    * def get_next_deterministic_action(self,state): Returns 1 or 0 based on what the next deterministic action needs to be. 
+    * def get_bp_t(self,prev_bp,eps): Returns bp_t based on prev_bp.
+    * def get_w_t(self,prev_w,eps): Returns bp_t based on prev_w.
+    * def get_c_t(self,prev_A1c,prev_NAT): Returns 1 or 0 for the death indicator at time t.
+    * def get_d_t(self,action,prev_NAT): Returns 1 or 0 indicating discontinuation of treatment at time t.
+    * def get_A1c(self,prev_state,action,d_t,eps): Returns A1c level at time t.
   	
 	
