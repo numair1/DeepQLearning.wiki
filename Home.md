@@ -4,3 +4,4 @@ This github can be split into three broad sections, each containing different pa
 
 2. [GGQ](GGQ) - Contains the simulation defined in the paper "Constructing Dynamic Treatment Regimes in Infinite-Horizon Settings" -Ashkan Ertefaie. Additionally contains an implementation of a DQN that attempts to earn better payoffs than achieved in the above paper. Tensorflow implementation of DQN written by me.
   
+3. [Tiny DQN](Tiny-DQN)
