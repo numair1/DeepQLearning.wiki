@@ -1,1 +1,1 @@
-Lorens Ipsum
+Adapt the tiny_DQN to our simulation. The scripts are all exactly the same, the tiny_DQN is written by someone else and I'm trying to see if I an independent implementation still gives me the same errors. The code is extremely self explanatory. 
