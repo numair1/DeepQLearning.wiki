@@ -34,4 +34,4 @@ This code contains all the files used to train an agent in the simulation define
 
     * Optimizer - Momentum optimizer with learning rate 0.001 and momentum 0.95 used. 
 
-	
+* erbuffer.py - Implements the same Experience Buffer implemented in Eric_NeuralNet.
